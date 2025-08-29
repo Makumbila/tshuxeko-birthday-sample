@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tshuxeko's Birthday Invitation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Arial',sans-serif;}
+body{background:#1b0030;color:#fff;overflow-x:hidden;min-height:100vh;position:relative;transition:background 0.5s,color 0.5s;}
+a{text-decoration:none;}
+button{cursor:pointer;}
+/* === Background balloons & confetti === */
+.floating-elements{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;}
+.balloon{position:absolute;width:40px;height:50px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;animation:float 6s ease-in-out infinite;opacity:0.4;transition:transform 0.3s;}
+.balloon:hover{transform:scale(1.2);}
+.confetti{position:absolute;width:8px;height:8px;background:#ffcc00;animation:confetti-fall 3s linear infinite;opacity:0.3;}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0deg);}33%{transform:translateY(-20px) rotate(2deg);}66%{transform:translateY(-10px) rotate(-2deg);}}
+@keyframes confetti-fall{0%{transform:translateY(-100vh) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(360deg);opacity:0;}}
+/* === Container & Card === */
+.container{position:relative;z-index:10;max-width:900px;margin:0 auto;padding:20px;}
+.invitation-card{background:rgba(30,0,60,0.9);border-radius:20px;padding:60px 40px;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,0.4);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.1);transform:translateY(20px);opacity:0;animation:slideIn 1s ease-out forwards;}
+@keyframes slideIn{to{transform:translateY(0);opacity:1;}}
+/* === Birthday Title & Messages === */
+.birthday-title{font-size:3rem;font-weight:bold;background:linear-gradient(45deg,#ffcc00,#ff6b6b,#4ecdc4,#f9ca24);background-size:300% 300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:gradientShift 3s ease infinite;margin-bottom:10px;}
+@keyframes gradientShift{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+.invitation-msg{font-size:1.5rem;color:#ffcc00;margin-bottom:30px;font-style:italic;min-height:50px;}
+
+/* === Countdown === */
+.countdown-wrapper{margin:20px auto;max-width:300px;background:rgba(255,255,255,0.1);border-radius:50%;padding:30px;display:flex;justify-content:center;align-items:center;flex-direction:column;box-shadow:0 0 30px rgba(255,255,255,0.2);}
+.countdown-wrapper span{font-size:2rem;font-weight:bold;color:#ffcc00;margin:5px;}
+
+/* === Details Section === */
+.detail-item{background:linear-gradient(135deg,#4b0082,#8a2be2);margin:15px 0;padding:20px 30px;border-radius:15px;font-size:1.2rem;transform:scale(0.9);opacity:0;animation:popIn 0.6s ease-out forwards;}
+.detail-item:nth-child(1){animation-delay:0.2s;}
+.detail-item:nth-child(2){animation-delay:0.4s;}
+.detail-item:nth-child(3){animation-delay:0.6s;}
+.detail-item:nth-child(4){animation-delay:0.8s;}
+@keyframes popIn{to{transform:scale(1);opacity:1;}}
+
+/* === RSVP & Gift Section === */
+.rsvp-section{margin:40px 0;padding:30px;background:rgba(255,255,255,0.05);border-radius:15px;border:2px dashed #ffcc00;}
+.rsvp-button{background:linear-gradient(135deg,#ffcc00,#ff6b6b);color:#1b0030;border:none;padding:15px 40px;font-size:1.3rem;border-radius:50px;display:inline-block;transition:all 0.3s;}
+.rsvp-button:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(255,204,0,0.6);}
+.share-button{background:linear-gradient(135deg,#4ecdc4,#44a08d);color:white;border:none;padding:15px 40px;font-size:1.3rem;border-radius:50px;margin:10px;transition:all 0.3s;}
+.share-button:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(78,205,196,0.6);}
+.gift-section{margin-top:40px;padding:30px;background:rgba(255,204,0,0.1);border-radius:15px;border:2px dashed #ffcc00;}
+.bank-account-item{background:rgba(255,255,255,0.1);border-radius:12px;padding:20px;margin-bottom:20px;box-shadow:0 4px 15px rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.2);transition:transform 0.3s;}
+.bank-account-item:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(255,204,0,0.5);}
+.account-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f0f0f0;}
+.account-value{font-family:'Courier New',monospace;font-weight:bold;color:#fff;background:rgba(255,204,0,0.1);padding:4px 8px;border-radius:4px;}
+.copy-account-btn{background:linear-gradient(135deg,#ffcc00,#f39c12);color:#1b0030;border:none;padding:10px 20px;font-size:0.9rem;border-radius:20px;cursor:pointer;transition:all 0.3s;}
+.copy-account-btn:hover{transform:translateY(-1px);box-shadow:0 4px 15px rgba(255,204,0,0.4);}
+
+/* === Design Info Section === */
+.design-info{margin-top:50px;padding:20px;background:rgba(255,255,255,0.05);border-radius:15px;border:1px solid #ffcc00;color:#ffcc00;text-align:center;font-size:1rem;}
+
+/* === Floating invitation messages === */
+.floating-msg{position:fixed;font-weight:bold;font-size:1.5rem;color:#ffcc00;animation:floatMsg 10s linear infinite;pointer-events:none;z-index:5;}
+@keyframes floatMsg{0%{transform:translateY(100vh) rotate(0deg);}50%{transform:translateY(50vh) rotate(15deg);}100%{transform:translateY(-10vh) rotate(-15deg);}}
+
+/* === Responsive === */
+@media(max-width:768px){.birthday-title{font-size:2rem;}.invitation-card{padding:40px 20px;}.detail-item{padding:15px 20px;font-size:1rem;}.account-row{flex-direction:column;align-items:flex-start;gap:5px;}}
+</style>
+</head>
+<body>
+
+<div class="floating-elements" id="floatingElements"></div>
+
+<div class="container">
+    <div class="invitation-card">
+        <h1 class="birthday-title">🎉 Tshuxeko's Birthday! 🎉</h1>
+        <p class="invitation-msg" id="invitationMsg"></p>
+
+        <!-- Countdown -->
+        <div class="countdown-wrapper" id="countdown"></div>
+
+        <!-- Details -->
+        <div class="details-section">
+            <div class="detail-item"><div class="detail-label">🎂 Celebrating</div><div class="detail-value">Tshuxeko Mathonsi</div></div>
+            <div class="detail-item"><div class="detail-label">📅 Date</div><div class="detail-value">14 June 2026</div></div>
+            <div class="detail-item"><div class="detail-label">⏰ Time</div><div class="detail-value">6:00 PM - 11:00 PM</div></div>
+            <div class="detail-item"><div class="detail-label">📍 Location</div><div class="detail-value">Sandton City</div></div>
+        </div>
+
+        <!-- RSVP -->
+        <div class="rsvp-section">
+            <h3>Can you make it?</h3>
+            <a href="mailto:party@example.com?subject=RSVP for Birthday Party" class="rsvp-button" onclick="fireworks()">RSVP Now</a>
+            <button class="share-button" onclick="shareInvitation()">Share Invitation</button>
+        </div>
+
+        <!-- Gift -->
+        <div class="gift-section">
+            <h3>🎁 Gift Contributions</h3>
+            <div class="bank-account-item">
+                <div class="account-row"><span class="account-label">Bank:</span><span class="account-value">FNB</span></div>
+                <div class="account-row"><span class="account-label">Account Number:</span><span class="account-value">932732003433</span></div>
+                <button class="copy-account-btn" onclick="copyAccount()">Copy Account</button>
+            </div>
+        </div>
+
+        <!-- Design Info -->
+        <div class="design-info">
+            Design by MusaM Mathonsi. Can be contacted on WhatsApp: 0738176295
+        </div>
+    </div>
+</div>
+
+<!-- Floating Invitation Messages -->
+<div class="floating-msg" style="left:10%;">You're Invited! 🎉</div>
+<div class="floating-msg" style="left:50%;">Join the Celebration! 🥳</div>
+<div class="floating-msg" style="left:70%;">Tshuxeko's Birthday Bash! 🎂</div>
+<div class="floating-msg" style="left:30%;">Let's Celebrate Together! 🎈</div>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop autoplay>
+    <source src="https://www.bensound.com/bensound-music/bensound-happyrock.mp3" type="audio/mpeg">
+</audio>
+<button onclick="toggleMusic()" style="position:fixed; bottom:20px; right:20px; padding:10px 20px; border:none; border-radius:20px; background:#ffcc00; color:#1b0030; font-weight:bold; cursor:pointer; z-index:50;">Pause Music</button>
+
+<script>
+// Floating balloons & confetti
+const floatingEl = document.getElementById('floatingElements');
+for(let i=0;i<20;i++){
+    const balloon=document.createElement('div');
+    balloon.className='balloon';
+    balloon.style.left=Math.random()*100+'%';
+    balloon.style.background='hsla('+(Math.random()*360)+',70%,60%,0.4)';
+    balloon.style.animationDuration=4+Math.random()*4+'s';
+    floatingEl.appendChild(balloon);
+}
+for(let i=0;i<50;i++){
+    const conf=document.createElement('div');
+    conf.className='confetti';
+    conf.style.left=Math.random()*100+'%';
+    conf.style.background='hsla('+(Math.random()*360)+',90%,60%,0.3)';
+    conf.style.animationDuration=2+Math.random()*3+'s';
+    floatingEl.appendChild(conf);
+}
+
+// Countdown
+const countdownEl=document.getElementById('countdown');
+const birthdayDate=new Date("June 14, 2026 18:00:00").getTime();
+function updateCountdown(){
+    const now=new Date().getTime();
+    const diff=birthdayDate-now;
+    if(diff<0){countdownEl.innerHTML='🎉 Happening Now! 🎉';return;}
+    const days=Math.floor(diff/(1000*60*60*24));
+    const hours=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+    const mins=Math.floor((diff%(1000*60*60))/(1000*60));
+    const secs=Math.floor((diff%(1000*60))/1000);
+    countdownEl.innerHTML=`<span>${days}d</span><span>${hours}h</span><span>${mins}m</span><span>${secs}s</span>`;
+}
+setInterval(updateCountdown,1000);
+
+// Invitation typing effect
+const msgEl=document.getElementById('invitationMsg');
+const invitationText="You are warmly invited to Tshuxeko's Birthday Celebration! Join us for fun, cake, and unforgettable memories!";
+let i=0;
+function typeEffect(){if(i<invitationText.length){msgEl.innerHTML+=invitationText.charAt(i);i++;setTimeout(typeEffect,50);}}
+typeEffect();
+
+// Copy account
+function copyAccount(){navigator.clipboard.writeText('FNB 932732003433');alert('Account copied!');}
+
+// RSVP Fireworks
+function fireworks(){alert("RSVP clicked! 🎉 Fireworks!");}
+
+// Share Invitation
+function shareInvitation(){
+    if(navigator.share){
+        navigator.share({title:"Tshuxeko's Birthday!",text:"Join Tshuxeko's Birthday Celebration on 14 June 2026 at Sandton City!",url:window.location.href});
+    }else{alert("Sharing not supported");}
+}
+
+// Music control
+const bgMusic=document.getElementById('bgMusic');
+function toggleMusic(){if(bgMusic.paused){bgMusic.play();event.target.innerText="Pause Music";}else{bgMusic.pause();event.target.innerText="Play Music";}}
+</script>
+</body>
+</html>
